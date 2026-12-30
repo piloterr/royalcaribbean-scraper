@@ -1,20 +1,20 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Royal Caribbean Scraper API by Piloterr – scrape Royal Caribbean data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=royalcaribbean-scraper"><img src="images/banner.png" alt="Royal Caribbean Scraper API by Piloterr – scrape Royal Caribbean data as JSON" width="100%"></a>
 </p>
 
 # Royal Caribbean Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=royalcaribbean-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Royal Caribbean Scraper API** lets you extract public data from Royal Caribbean as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Royal Caribbean Search API** — Search Royal Caribbean cruises in a country market and return itinerary cards with the average price per person.
+- **Royal Caribbean Search API** — Search Royal Caribbean cruises in one of nine markets and get title, ship, nights, ports, average price per person and itinerary link.
 
 Use it for price tracking, review and reputation monitoring, local market research or logistics tracking.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Royal Caribbean Search API](#royal-caribbean-search-api) | `/v2/royalcaribbean/search` | 200 | Search Royal Caribbean cruises in a country market and return itinerary cards with the average price per person. |
+| [Royal Caribbean Search API](#royal-caribbean-search-api) | `/v2/royalcaribbean/search` | 200 | Search Royal Caribbean cruises in one of nine markets and get title, ship, nights, ports, average price per person and itinerary link. |
 
 ## Table of contents
 
@@ -30,7 +30,7 @@ Use it for price tracking, review and reputation monitoring, local market resear
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=royalcaribbean-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -44,7 +44,7 @@ pip install requests        # Python
 
 ## Royal Caribbean Search API
 
-Search Royal Caribbean cruises in a country market and return itinerary cards with the average price per person.
+Search Royal Caribbean cruises in one of nine markets and get title, ship, nights, ports, average price per person and itinerary link.
 
 `GET | POST https://api.piloterr.com/v2/royalcaribbean/search` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -52,10 +52,10 @@ Search Royal Caribbean cruises in a country market and return itinerary cards wi
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | — | A royalcaribbean.com/cruises URL. Blank opens the market selected by locale. |
-| `locale` | string | — | Market. en_US (default), en_GB, en_AU, en_CA, en_IE, de_DE, fr_FR, it_IT, or nl_NL. |
-| `page` | number | — | Page number. The rendered listing is the first window of 10. A value above 1 returns 404. |
-| `return_page_source` | boolean | — | Return the rendered HTML instead of the parsed search. |
+| `query` | string | — | A royalcaribbean.com cruise search URL (/cruises path), filters kept. Blank opens the search of the market set by locale. |
+| `locale` | string | — | Market: en_US (default), en_GB, en_AU, en_CA, en_IE, de_DE, fr_FR, it_IT or nl_NL. A URL that already names its market keeps it. |
+| `page` | number | — | Only the first window of 10 cruises can be read. A value above 1 returns 404. |
+| `return_page_source` | boolean | — | Return the rendered HTML in result instead of the parsed cruises. |
 
 ### Python example
 
@@ -146,6 +146,19 @@ Example response from the API reference, abridged — real values depend on the 
       "ship_name": "Wonder of the Seas",
       "departure_port": "Miami, Florida",
       "duration_nights": 4
+    },
+    {
+      "url": "https://www.royalcaribbean.com/itinerary/7-night-eastern-caribbean-perfect-day-from-miami-on-icon-IC07E484?sailDate=2027-05-08&packageCod…",
+      "ports": [
+        "Miami, Florida",
+        "Philipsburg, St. Maarten"
+      ],
+      "price": 1332,
+      "title": "Perfect Day CocoCay & Caribbean Cruise",
+      "currency": "USD",
+      "ship_name": "Icon of the Seas",
+      "departure_port": "Miami, Florida",
+      "duration_nights": 7
     }
   ],
   "pagination": {
@@ -153,7 +166,7 @@ Example response from the API reference, abridged — real values depend on the 
     "page": 1,
     "per_page": 10,
     "total_pages": 116,
-    "total_results": 1156
+    "total_results": 1155
   }
 }
 ```
@@ -162,7 +175,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Cruise cards: title, url, ship_name, duration_nights, departure_port, ports, price (average per person) and currency. |
 | `results[].url` | string |  |
 | `results[].ports` | string[] |  |
 | `results[].price` | integer |  |
@@ -171,7 +184,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].ship_name` | string |  |
 | `results[].departure_port` | string |  |
 | `results[].duration_nights` | integer |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page (10), total_results announced by the site, total_pages, and next (always null). |
 | `pagination.next` | null |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -205,7 +218,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Royal Caribbean plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Royal Caribbean plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=royalcaribbean-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -221,7 +234,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/royalcaribbean/search` **200**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/royalcaribbean/search` **200**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=royalcaribbean-scraper) for plans.
 
 ### What data does the Royal Caribbean API return?
 
@@ -272,20 +285,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=royalcaribbean-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=royalcaribbean-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=royalcaribbean-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=royalcaribbean-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Royal Caribbean is a trademark of its respective owner. This repository is not affiliated with or endorsed by Royal Caribbean. Examples are released under the MIT license.</sub>
